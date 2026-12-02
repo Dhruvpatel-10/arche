@@ -113,6 +113,32 @@ for ext in "${VIDEO_EXTS[@]}"; do
     i=$(( i + 1 ))
 done
 
+# ─── 2b. Give the wrapper mpv's own icon ───
+#
+# osacompile ships the generic script-droplet icon, both as droplet.icns and
+# as an asset catalog (Assets.car + CFBundleIconName) that takes precedence.
+# Drop the catalog and replace droplet.icns with one built from the PNG that
+# the brew formula installs. Missing icon is cosmetic: warn, don't fail.
+icon_png="$(brew --prefix mpv 2>/dev/null)/share/icons/hicolor/128x128/apps/mpv.png"
+if [[ -f "$icon_png" ]]; then
+    iconset="$(mktemp -d -t mpv-icon).iconset"
+    mkdir -p "$iconset"
+    for size in 16 32 128 256 512; do
+        sips -z "$size" "$size" "$icon_png" --out "$iconset/icon_${size}x${size}.png" >/dev/null
+        sips -z $(( size * 2 )) $(( size * 2 )) "$icon_png" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
+    done
+    if iconutil -c icns -o "$APP_DIR/Contents/Resources/droplet.icns" "$iconset"; then
+        rm -f "$APP_DIR/Contents/Resources/Assets.car"
+        pb "Delete :CFBundleIconName" 2>/dev/null || true
+        pb "Set :CFBundleIconFile droplet" 2>/dev/null || pb "Add :CFBundleIconFile string droplet"
+    else
+        log_warn "could not build mpv icon, wrapper keeps the generic one"
+    fi
+    rm -rf "$iconset"
+else
+    log_warn "mpv icon not found at $icon_png, wrapper keeps the generic one"
+fi
+
 # ─── 3. Re-sign — CRITICAL ───
 #
 # osacompile ad-hoc-signs the app; editing Info.plist above invalidates that
