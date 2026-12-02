@@ -17,6 +17,7 @@ set -e _arche_root
 set -gx BUN_INSTALL $HOME/.bun
 set -gx CUDA_PATH /opt/cuda
 set -gx PNPM_HOME $HOME/.local/share/pnpm
+set -gx HOMEBREW_NO_ENV_HINTS 1  # hide brew's "Hide these hints with..." footer
 
 # fish_add_path is idempotent — only adds if dir exists and not already in PATH
 fish_add_path $HOME/.local/bin
