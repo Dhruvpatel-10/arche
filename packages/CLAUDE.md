@@ -108,10 +108,12 @@ side.
 - **Note:** Shell source is package-managed at `/usr/share/quickshell/dms/`,
   not in the repo. Set up by `steps/13-dms.sh`. See D032 (supersedes D029's panel).
 
-### shell.reg — Shell (pacman: 4)
+### shell.reg — Shell (pacman: 6)
 - fish, atuin, starship, tmux (all also `macos=brew:`). The GUI terminal is
   Ghostty (both platforms), declared in `apps.reg` so the headless server
   profile — which installs `base` + `shell` only — never pulls a GUI terminal.
+- libvips, img2pdf (arch-only): backends for `arche-img`. macOS uses the
+  built-in sips + PDF join instead (D035).
 - fisher (fish plugin manager) is installed from upstream curl by `steps/06-shell.sh` — not from AUR. See D018.
 
 ### runtimes.reg — Dev Runtimes (pacman: 7, AUR: 4)

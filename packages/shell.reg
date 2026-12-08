@@ -8,3 +8,8 @@ tool tmux      arch=pacman:tmux      macos=brew:tmux        # terminal multiplex
 
 # ghostty (the GUI terminal) lives in apps.reg, not here: it is a desktop app,
 # so the headless server profile (which installs base + shell) must not pull it.
+
+# image tools behind arche-img (stow/arche-cli). macOS needs none: arche-img
+# uses the built-in sips + "Combine PDF Pages" join there.
+tool libvips   arch=pacman:libvips                         # vips/vipsthumbnail: fast resize + JPEG/PNG encode
+tool img2pdf   arch=pacman:img2pdf                         # images -> PDF without re-encoding

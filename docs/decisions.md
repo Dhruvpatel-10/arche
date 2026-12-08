@@ -5,6 +5,29 @@ Newest entries at the top.
 
 ---
 
+## D035 — `arche-img` replaces the ImageMagick fish functions
+
+The fish functions `img2jpg`, `img2jpg-small`, `img2png`, `img2png-small` and
+`pngtopdf` all wrapped ImageMagick, which the macOS profile never installed, so
+they failed there. They are replaced by one cross-platform script,
+`stow/arche-cli/.local/bin/arche/arche-img` (`jpg`, `png`, `pdf`, `info`,
+`presets`).
+
+**Backends.** macOS uses only built-ins: `sips` for resize and encode and the
+"Combine PDF Pages" `join` tool for multi-page PDFs, so nothing is downloaded.
+Linux uses libvips (faster and far lighter than ImageMagick) and img2pdf
+(wraps JPEGs into a PDF without re-encoding). Both are official `extra`
+packages, declared arch-only in `shell.reg` so the server profile gets them too.
+
+**Size limits.** Upload forms cap file size (`-k/--max-kb`) and print size
+(`--cm WxH --dpi N`). Every attempt re-encodes from the original, lowering
+quality first and then pixel size, so a limit never stacks JPEG loss. For PDFs
+the limit is split across pages. Inputs are never overwritten.
+
+ImageMagick stays in `apps.reg`: `arche-bar-contrast` still uses it.
+
+---
+
 ## D034 — `arche-send` on the arche-ssh inventory; screenshots upload via launchd
 
 **Date:** 2026-07-27
